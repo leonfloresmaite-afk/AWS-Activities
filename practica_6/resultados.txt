@@ -1,0 +1,50 @@
+=================================================================
+DETECCION DE FRAUDES BANCARIOS - AWS EC2
+=================================================================
+
+[1] Dataset generado correctamente
+Total de transacciones: 1000
+Transacciones normales: 894
+Transacciones fraudulentas: 106
+
+[2] Division de datos completada
+Registros de entrenamiento: 800
+Registros de prueba: 200
+
+[3] Escalado completado
+
+[4] Iniciando optimizacion con GridSearchCV...
+Fitting 5 folds for each of 12 candidates, totalling 60 fits
+
+Optimizacion completada
+Mejores hiperparametros: {'criterion': 'entropy', 'max_depth': 8, 'n_estimators': 100}
+ROC-AUC promedio CV: 0.9263
+
+=================================================================
+RESULTADOS FINALES DEL MODELO
+=================================================================
+
+Matriz de confusion:
+[[173   6]
+ [  6  15]]
+
+Reporte de clasificacion completo:
+              precision    recall  f1-score   support
+
+  Normal (0)       0.97      0.97      0.97       179
+  Fraude (1)       0.71      0.71      0.71        21
+
+    accuracy                           0.94       200
+   macro avg       0.84      0.84      0.84       200
+weighted avg       0.94      0.94      0.94       200
+
+
+Metrica ROC-AUC Score: 0.8319
+
+[6] Archivos generados correctamente:
+ - modelo_fraude_opt.pkl
+ - scaler_fraude.pkl
+
+=================================================================
+PRACTICA FINALIZADA EXITOSAMENTE
+=================================================================
