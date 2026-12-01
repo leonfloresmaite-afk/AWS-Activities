@@ -1,0 +1,80 @@
+===========================================================================
+PRACTICA 7 - SEGMENTACION DE CLIENTES EN AWS EC2
+===========================================================================
+
+[1/6] Generando dataset sintetico...
+Total de clientes: 1200
+Total de variables: 6
+
+Primeros 5 registros:
+ Gasto_Anual  Num_Pedidos  Tiempo_Navegacion  Devoluciones  Soporte_Tickets  Antiguedad
+   -3.302460    -3.718484           1.256168     -6.824573        -7.041509   -1.001816
+   -6.378553     7.324342           2.960856      3.212372       -10.524134   10.696579
+   -3.717049    10.382140           6.220417      1.831487        -9.425853   -7.609496
+    6.581748    -5.347669          -5.293936     -6.326834        -3.172492    2.461160
+   -2.336155    -1.649060           2.278923     -8.860736        -2.515412   -2.521681
+
+Valores nulos: 0
+
+[2/6] Estandarizando variables...
+Estandarizacion completada correctamente.
+
+Media de las variables estandarizadas:
+[-0. -0. -0. -0. -0.  0.]
+
+Desviacion estandar:
+[1. 1. 1. 1. 1. 1.]
+
+[3/6] Evaluando diferentes valores de K...
+K = 2 | Silhouette: 0.5356 | Davies-Bouldin: 0.8384 | Calinski-Harabasz: 1645.3269
+K = 3 | Silhouette: 0.6194 | Davies-Bouldin: 0.5333 | Calinski-Harabasz: 2295.5425
+K = 4 | Silhouette: 0.6863 | Davies-Bouldin: 0.4625 | Calinski-Harabasz: 4846.2292
+K = 5 | Silhouette: 0.5854 | Davies-Bouldin: 0.8195 | Calinski-Harabasz: 3992.5130
+
+Numero optimo de clusters: K = 4
+
+[4/6] Entrenando modelo K-Means final...
+Modelo entrenado correctamente.
+
+Distribucion de clientes por cluster:
+Cluster 0: 300 clientes (25.00%)
+Cluster 1: 300 clientes (25.00%)
+Cluster 2: 300 clientes (25.00%)
+Cluster 3: 300 clientes (25.00%)
+
+[5/6] Aplicando PCA...
+Dimensiones originales: 6
+Dimensiones reducidas: 2
+Varianza explicada por componente 1: 65.73%
+Varianza explicada por componente 2: 21.90%
+
+===========================================================================
+PIPELINE COMPLETO DE ANALISIS NO SUPERVISADO EN UBUNTU EC2
+===========================================================================
+
+--- Evaluaciones para seleccion de K ---
+ K  Silhouette  Davies-Bouldin  Calinski-Harabasz
+ 2    0.535579        0.838428        1645.326920
+ 3    0.619429        0.533283        2295.542523
+ 4    0.686272        0.462535        4846.229196
+ 5    0.585386        0.819456        3992.513011
+
+Numero optimo de clusters seleccionado: K = 4
+
+--- Metricas del modelo final seleccionado ---
+Coeficiente de Silueta: 0.6863
+Indice Davies-Bouldin: 0.4625
+Indice Calinski-Harabasz: 4846.2292
+Varianza explicada por PCA 2D: 87.63%
+Varianza no retenida: 12.37%
+
+[6/6] Serializando modelos...
+
+Archivos generados correctamente:
+[OK] modelo_kmeans_clientes.pkl
+[OK] scaler_clientes.pkl
+[OK] pca_clientes.pkl
+
+===========================================================================
+PIPELINE FINALIZADO EXITOSAMENTE
+===========================================================================
